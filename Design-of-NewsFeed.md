@@ -1,4 +1,14 @@
 ### Requirements
+#### Functional
+1. Newsfeed is generated based on the feed items collected by parsing RSS feeds, research websites (these are known webpages).
+2. The feed items have to be unique and system should eliminate any duplicates
+3. Feeds contain only text at this point and are ranked based on relevance (ex: majority search on existence of multiple keywords), users signals (likes, comments, shares... in social networking), recent and administrator inputs on priority keywords
+4. System should be able to post the top feed items on an FB page periodically (as configured)
+
+#### Technical
+1. Should respect social politeness when crawling the webpages & RSS when collecting feeds
+2. Scalable to handle large number of input websites and pages for crawling and parsing
+3. Performant and extensible to add different parsers in future 
 
 ### Assumptions
 
