@@ -1,3 +1,5 @@
+A news feed app fetches data from various sources such as RSS feeds, search engines, medical research and alternative science research websites related to Yoga and present in an app or post it on social networking apps such as Facebook... on a schedule basis.
+
 ### Requirements
 #### Functional
 1. Newsfeed is generated based on the feed items collected by parsing RSS feeds, research websites (these are known webpages).
