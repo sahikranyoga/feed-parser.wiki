@@ -21,9 +21,22 @@ And these feeds should be ranked for the notification service to post them perio
 
 #### Storage
  * Average RSS/HTML pagesize = 100KB
- * File Storage estimate = 3M * 100KB = 
+ * File Storage estimate = 3M * 100KB = 300 GB/month
+ * Assuming there will be 1 M unique feed items and each feed item is of 1 KB size, the database estimates per month = 1 KB * 1 M = 1 GB/month
 
 ### Highlevel APIs
+* Internal APIs
+```java
+  fetchAndSaveUrlAsFileObjects()
+  parseByType(String filePath, ParserType parserType)
+  filterUniqueFeeds(List<FeedItems> feedItems)
+  storeFeeds(List<FeedItems> feedItems)
+```
+* External APIs
+```
+  getUserFeed(api_dev_key, userId, since, numberOfItemsToReturn)
+  notify()
+```
 
 ### System Design and architecture
 
