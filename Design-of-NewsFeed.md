@@ -38,8 +38,16 @@ And these feeds should be ranked for the notification service to post them perio
   notify()
 ```
 
+### Database design
+
 ### System Design and architecture
+
+ * feed-url-dispatcher: dispatches the urls and stores the files into an object store. Sends a message to a queue for each file object
+ * feed-parser: for every message posted by url dispatcher, parses the files and retrieves feed items by the type of file. Stages these feed items for further processing in a data store
+ * feed-analyser: Eliminates the duplicate feed items from the stage database and stores the uniquely identified items into a persistent store. Also applies importance factor for each item based on ranking.
+ * feed-generation: Generated the feed 
+* feed-publisher: Publishes the feed picking the top items from the cache to configured destinations such as FB page...
 
 ### Component design
 
-### Database design
+
