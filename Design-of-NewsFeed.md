@@ -10,9 +10,18 @@
 2. Scalable to handle large number of input websites and pages for crawling and parsing
 3. Performant and extensible to add different parsers in future 
 
-### Assumptions
-
 ### Capacity Estimation
+Based on assumptions, we could estimate as follows:
+At a high level system has to crawl, parse and then analyze to eliminate duplicate staged feeds to filter unique feed items to be stored.
+And these feeds should be ranked for the notification service to post them periodically on FB page...
+ * Number of RSS feed webpages to be crawled & parsed per month = 1 Million
+ * Number of research webpages (known) to be crawled & parsed per month = 1 Million
+ * Number of general webpages / month = 1 Million
+ * 3M / (4 weeks * 7 days * 24 hours * 3600 seconds) = ~1 page/second
+
+#### Storage
+ * Average RSS/HTML pagesize = 100KB
+ * File Storage estimate = 3M * 100KB = 
 
 ### Highlevel APIs
 
