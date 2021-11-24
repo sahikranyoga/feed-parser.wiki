@@ -50,6 +50,9 @@ And these feeds should be ranked for the notification service to post them perio
  * feed-generation: Generated the feed 
 * feed-publisher: Publishes the feed picking the top items from the cache to configured destinations such as FB page...
 
+#### Logical Design Diagrams
+![Feed Generation](https://github.com/sahikranyoga/feed-parser/blob/master/Feed-generation.png)
+![Feed Notification](https://github.com/sahikranyoga/feed-parser/blob/master/Feed-notification.png)
 ### Component design
 
 
