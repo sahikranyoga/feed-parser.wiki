@@ -44,6 +44,12 @@ And these feeds should be ranked for the notification service to post them perio
 
 ### System Design and architecture
 
+Below are the types of web pages that our parser should be able to parse for feed items:
+
+1. General
+2. Identified or Known web pages
+3. RSS feed pages (structured XML to a schema)
+
  * feed-url-dispatcher: dispatches the urls and stores the files into an object store. Sends a message to a queue for each file object
  * feed-parser: for every message posted by url dispatcher, parses the files and retrieves feed items by the type of file. Stages these feed items for further processing in a data store
  * feed-analyser: Eliminates the duplicate feed items from the stage database and stores the uniquely identified items into a persistent store. Also applies importance factor for each item based on ranking.
