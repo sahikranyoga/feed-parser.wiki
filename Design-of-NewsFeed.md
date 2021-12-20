@@ -43,7 +43,7 @@ And these feeds should be ranked for the notification service to post them perio
 
 ### System Design and architecture
 
-The customer needs at this point are still evolving and an Evolutionary Architecture is more appropriate to build a POC with initial assumptions to see if the solutions solves the basic intent and purpose.
+The customer needs at this point are still evolving and an Evolutionary Architecture is more appropriate to build a POC with initial assumptions to see if the solution serves the basic intent and purpose.
 
 Based on the highlevel understanding, Following are the types of web pages that our parser should be able to parse for feed items:
 
