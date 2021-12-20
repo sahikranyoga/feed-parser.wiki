@@ -3,14 +3,15 @@ A news feed app fetches data from various sources such as RSS feeds, search engi
 ### Requirements
 #### Functional
 1. Newsfeed is generated based on the feed items collected by parsing RSS feeds, research websites (these are known webpages).
-2. The feed items have to be unique and system should eliminate any duplicates
+2. The URLs to the RSS feed and research websites are provided by admin user
+3. The feed items have to be unique and system should not contain duplicates
 3. Feeds contain only text at this point and are ranked based on relevance (ex: majority search on existence of multiple keywords), users signals (likes, comments, shares... in social networking), recent and administrator inputs on priority keywords
 4. System should be able to post the top feed items on an FB page periodically (as configured)
 
 #### Technical
 1. Should respect social politeness when crawling the webpages & RSS when collecting feeds
 2. Scalable to handle large number of input websites and pages for crawling and parsing
-3. Performant and extensible to add different parsers in future 
+3. Performant and extensible to add different parsers in future
 
 ### Capacity Estimation
 Based on assumptions, we could estimate as follows:
@@ -40,15 +41,14 @@ And these feeds should be ranked for the notification service to post them perio
   notify()
 ```
 
-### Database design
-
 ### System Design and architecture
 
-Below are the types of web pages that our parser should be able to parse for feed items:
+The customer needs at this point are still evolving and an Evolutionary Architecture is more appropriate to build a POC with initial assumptions to see if the solutions solves the basic intent and purpose.
 
-1. General
-2. Identified or Known web pages
-3. RSS feed pages (structured XML to a schema)
+Based on the highlevel understanding, Following are the types of web pages that our parser should be able to parse for feed items:
+
+1. Identified or Known web pages
+2. RSS feed pages (structured XML to a schema)
 
  * feed-url-dispatcher: dispatches the urls and stores the files into an object store. Sends a message to a queue for each file object
  * feed-parser: for every message posted by url dispatcher, parses the files and retrieves feed items by the type of file. Stages these feed items for further processing in a data store
